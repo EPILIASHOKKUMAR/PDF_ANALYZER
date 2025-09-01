@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, type DragEvent } from "react";
-import { FileUp, Loader2, X, AlertCircle } from "lucide-react";
+import { FileUp, Loader2, X, AlertCircle, FileCheck2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -80,13 +80,13 @@ export default function PdfUpload({ onAnalyze, isLoading, error }: PdfUploadProp
   }
 
   return (
-    <Card className="w-full max-w-3xl mx-auto transition-all duration-300 ease-in-out shadow-lg hover:shadow-2xl animate-in fade-in-50 zoom-in-95">
+    <Card className="w-full max-w-3xl mx-auto transition-all duration-500 ease-in-out shadow-lg hover:shadow-2xl animate-in fade-in-50 zoom-in-95 bg-card/80 backdrop-blur-sm">
       <CardContent className="p-6 md:p-8">
         <form ref={formRef} onSubmit={handleSubmit}>
           <div
             className={cn(
-              "relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer transition-colors",
-              isDragging ? "border-primary bg-accent/20" : "border-border hover:border-primary/50",
+              "relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer transition-all duration-300",
+              isDragging ? "border-primary bg-primary/10 scale-105" : "border-border hover:border-primary/50 hover:bg-primary/5",
               "group"
             )}
             onDragEnter={handleDragEnter}
@@ -104,31 +104,32 @@ export default function PdfUpload({ onAnalyze, isLoading, error }: PdfUploadProp
               disabled={isLoading}
             />
             {file ? (
-              <div className="text-center p-4">
-                <p className="font-medium text-foreground break-all">{file.name}</p>
+              <div className="text-center p-4 flex flex-col items-center">
+                <FileCheck2 className="w-16 h-16 text-primary mb-4" />
+                <p className="font-semibold text-foreground break-all">{file.name}</p>
                 <p className="text-sm text-muted-foreground">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="mt-2 text-destructive hover:text-destructive"
+                  className="mt-4 text-destructive hover:text-destructive z-10"
                   onClick={handleRemoveFile}
                 >
-                  <X className="w-4 h-4 mr-1" /> Remove
+                  <X className="w-4 h-4 mr-1" /> Remove File
                 </Button>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center text-center">
-                <FileUp className="w-12 h-12 text-muted-foreground transition-transform group-hover:scale-110" />
-                <p className="mt-4 font-semibold text-foreground">Drag & drop a PDF here</p>
-                <p className="text-sm text-muted-foreground">or click to select a file</p>
+                <FileUp className="w-12 h-12 text-muted-foreground transition-transform duration-300 group-hover:scale-110 group-hover:text-primary" />
+                <p className="mt-4 font-semibold text-foreground">Drag & drop your PDF here</p>
+                <p className="text-sm text-muted-foreground">or click to browse your files</p>
               </div>
             )}
           </div>
           
           {error && (
-            <Alert variant="destructive" className="mt-4">
+            <Alert variant="destructive" className="mt-4 animate-in fade-in">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error</AlertTitle>
+              <AlertTitle>Analysis Error</AlertTitle>
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -137,12 +138,12 @@ export default function PdfUpload({ onAnalyze, isLoading, error }: PdfUploadProp
             <Button
               type="submit"
               size="lg"
-              className="w-full max-w-xs bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+              className="w-full max-w-xs bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base shadow-lg hover:shadow-primary/40 transition-shadow transform hover:-translate-y-0.5"
               disabled={!file || isLoading}
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                   Analyzing...
                 </>
               ) : (

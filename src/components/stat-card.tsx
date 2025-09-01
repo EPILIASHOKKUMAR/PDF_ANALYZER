@@ -15,7 +15,7 @@ export default function StatCard({ title, value, icon }: StatCardProps) {
   useEffect(() => {
     let animationFrameId: number;
     const startTimestamp = performance.now();
-    const duration = 1500;
+    const duration = 1200; // slightly faster
     const startValue = 0;
 
     if (value === 0) {
@@ -26,8 +26,8 @@ export default function StatCard({ title, value, icon }: StatCardProps) {
     const animateCount = (timestamp: number) => {
       const elapsed = timestamp - startTimestamp;
       const progress = Math.min(elapsed / duration, 1);
-      // easeOutExpo
-      const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      // easeOutQuint
+      const easedProgress = 1 - Math.pow(1 - progress, 5);
 
       setCount(Math.floor(easedProgress * (value - startValue) + startValue));
 
@@ -44,7 +44,7 @@ export default function StatCard({ title, value, icon }: StatCardProps) {
   }, [value]);
 
   return (
-    <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-background/50 hover:bg-background">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
         <div className="text-muted-foreground">{icon}</div>
